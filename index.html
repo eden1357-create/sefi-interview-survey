@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>社企創辦人訪談問卷｜創業動機與價值觀研究</title>
+<style>
+:root{--paper:#f4f1e8;--white:#fffdf7;--ink:#192921;--green:#183d32;--muted:#43594f;--line:#a4b4a8;--gold:#f6d780;--warn:#8a4a1f;--base:20px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--base)/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+body.large{--base:24px}
+.wrap{width:min(1140px,100% - 48px);margin:auto}
+header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850}
+.logo{display:grid;place-items:center;background:var(--green);color:#fff;width:44px;height:44px;border-radius:13px;flex:0 0 auto}
+.brand small{display:block;font-weight:600;font-size:.72em;color:var(--muted);line-height:1.2}
+button,select,textarea,input{font:inherit;color:inherit}
+button{min-height:50px;border:1.5px solid var(--line);border-radius:10px;padding:8px 16px;background:var(--white);cursor:pointer;font-weight:750}
+button:hover{border-color:var(--green);background:#e8efe6}
+:focus-visible{outline:3px solid #8e4c1b;outline-offset:3px}
+.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.primary:hover{background:#26594a}
+.ghost{background:transparent}
+.hero{margin-top:24px;background:var(--green);color:#fff;border-radius:20px;padding:30px 36px;position:relative;overflow:hidden}
+.hero::after{content:"";pointer-events:none;position:absolute;right:-60px;bottom:-140px;width:420px;height:420px;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.07) 0 3deg,transparent 3deg 15deg);border-radius:50%;mask-image:radial-gradient(circle,#000 35%,transparent 70%);-webkit-mask-image:radial-gradient(circle,#000 35%,transparent 70%)}
+.eyebrow{font-size:.78em;color:var(--gold);font-weight:800;letter-spacing:.08em}
+h1{font-size:1.9em;line-height:1.3;margin:.18em 0 .25em;letter-spacing:-.02em}
+h2{font-size:1.35em;line-height:1.35;margin:.1em 0 .4em}
+p{margin:.35em 0}
+.hero p{max-width:34em;opacity:.95}
+.hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .chips span{font-size:.72em;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 12px}
+.picker{margin:22px 0}
+.code-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.code-card{min-height:84px;font-size:1.2em;border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.3}
+.code-card small{font-size:.55em;font-weight:600;color:var(--muted)}
+.code-card[aria-pressed="true"]{background:#e4eee3;border-color:var(--green)}
+.small,footer{font-size:.82em;color:var(--muted)}
+.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 6px}
+.toolbar .who{font-weight:850}
+.toolbar .status{font-size:.82em;color:var(--muted)}
+.toolbar .right{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.track{height:8px;background:#d6e1d7;border-radius:8px;overflow:hidden;margin:6px 0 18px}
+.track span{display:block;height:100%;width:0;background:#3c6a51;transition:width .3s}
+.grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:24px}
+.grid[hidden],[hidden]{display:none!important}
+.panel,nav{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:26px}
+nav{padding:14px;position:sticky;top:92px}
+nav strong{display:block;margin:4px 8px 10px;font-size:.86em}
+nav button{width:100%;text-align:left;margin-bottom:6px;padding:6px 10px;display:flex;align-items:center;gap:8px;font-size:.84em;min-height:46px;line-height:1.35}
+nav button:last-child{margin-bottom:0}
+nav button[aria-current="step"]{background:#e4eee3;border:2px solid var(--green)}
+.num{min-width:1.9em;text-align:center;font-size:.85em;color:var(--muted)}
+.done{margin-left:auto;color:#2f5740;font-weight:900}
+.meta{color:var(--muted);font-size:.82em;font-weight:750}
+.theory{display:inline-block;margin:4px 0 6px;font-size:.74em;font-weight:700;color:#2f5740;background:#e4eee3;border-radius:999px;padding:2px 12px}
+.desc{color:var(--muted);font-size:.9em}
+.question{margin-top:18px;padding:16px 18px;background:#eef3e9;border-left:4px solid #416757;border-radius:7px}
+.question.follow{background:#f7edce;border-color:#9d7322;margin-top:10px;margin-left:18px}
+.question.missing{box-shadow:0 0 0 2px #c0703a inset}
+.qhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-weight:850}
+.qid{font-size:.8em;color:#2f5740;background:#fff;border:1px solid var(--line);border-radius:6px;padding:0 8px}
+.star{font-size:.72em;color:#7a5a12;background:var(--gold);border-radius:6px;padding:0 8px}
+.req{font-size:.72em;color:var(--warn);font-weight:800}
+.prompt{margin:4px 0 10px;font-weight:700}
+.follow .prompt{font-weight:600}
+.hint{font-size:.82em;color:var(--muted);margin:-4px 0 10px}
+.note{font-size:.78em;color:#6b5a3a;background:rgba(255,255,255,.6);border:1px dashed #c9b88f;border-radius:6px;padding:4px 10px;margin:-2px 0 10px}
+textarea{display:block;width:100%;min-height:120px;padding:10px 13px;border:1.5px solid #768c7e;border-radius:8px;background:#fff;resize:vertical;line-height:1.6}
+textarea::placeholder{color:#58685e}
+input[type=date]{min-height:50px;padding:6px 12px;border:1.5px solid #768c7e;border-radius:8px;background:#fff}
+.choices{display:flex;flex-wrap:wrap;gap:10px}
+.choice{position:relative;display:inline-block}
+.choice input{position:absolute;opacity:0;inset:0;pointer-events:none}
+.choice span{display:flex;align-items:center;gap:8px;min-height:50px;border:1.5px solid var(--line);border-radius:10px;padding:8px 16px;background:var(--white);cursor:pointer;font-weight:700}
+.choice span::before{content:"";width:18px;height:18px;border:2px solid #768c7e;border-radius:50%;flex:0 0 auto;background:#fff}
+.choice input[type=checkbox]+span::before{border-radius:5px}
+.choice input:checked+span{background:#e4eee3;border:2px solid var(--green)}
+.choice input:checked+span::before{background:var(--green);border-color:var(--green);box-shadow:inset 0 0 0 3px #fff}
+.choice input:focus-visible+span{outline:3px solid #8e4c1b;outline-offset:3px}
+.alloc{width:100%;border-collapse:separate;border-spacing:0 8px;margin-bottom:8px}
+.alloc th{font-size:.8em;text-align:left;color:var(--muted);font-weight:750;padding:0 6px}
+.alloc td{padding:0 6px;vertical-align:middle}
+.alloc td:first-child{font-weight:850;white-space:nowrap}
+.alloc input{width:100%;min-width:70px;min-height:48px;padding:6px 10px;border:1.5px solid #768c7e;border-radius:8px;background:#fff;text-align:right}
+.pct{position:relative}
+.pct::after{content:"%";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.85em;pointer-events:none}
+.pct input{padding-right:30px}
+.sum{font-weight:850;white-space:nowrap;font-size:.9em}
+.sum.ok{color:#2f5740}.sum.bad{color:var(--warn)}
+.bar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#d6e1d7;margin-top:4px}
+.bar i:nth-child(1){background:#2f5740}.bar i:nth-child(2){background:#c59a2e}.bar i:nth-child(3){background:#7d9a86}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.75em;color:var(--muted);margin:2px 0 10px}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.fixed{font-weight:850;font-size:1.1em}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:22px}
+.notice{min-height:1.65em;color:var(--warn);font-size:.86em;font-weight:700}
+.summary{border-bottom:1px solid var(--line);padding:12px 0}
+.summary h3{margin:18px 0 4px;font-size:1.05em}
+.summary .a{white-space:pre-wrap;overflow-wrap:anywhere;margin:2px 0 0}
+.summary .empty{color:#9a8f7a;font-style:italic}
+.summary .lack{color:var(--warn);font-weight:800}
+.export{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+footer{padding:4px 0 28px}
+@media (max-width:750px){
+  .wrap{width:calc(100% - 24px)}
+  .head{min-height:66px}.brand{font-size:.86em}
+  .hero{padding:22px}
+  h1{font-size:1.6em}
+  .grid{grid-template-columns:1fr;gap:12px}
+  nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  nav strong{grid-column:1/-1;margin:0}nav button{margin:0}
+  .panel{padding:16px}
+  .question.follow{margin-left:0}
+  .toolbar .right{margin-left:0}
+  .alloc thead{display:none}
+  .alloc tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
+  .alloc td:first-child,.alloc td.sumcell{grid-column:1/-1}
+  .alloc td[data-label]::before{content:attr(data-label);display:block;font-size:.7em;color:var(--muted);line-height:1.3;min-height:4em}
+}
+@media (max-width:650px){.code-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.code-card{min-height:72px}}
+@media print{header,nav,.toolbar,.track,.actions,.picker,.hero,.export,footer{display:none!important}.grid{display:block}.panel{border:0;padding:0}body{background:#fff}}
+</style>
+<style>
+.intro ul{margin:.4em 0 .6em;padding-left:1.2em}
+.intro li{margin:.2em 0}
+.field{margin-top:16px}
+.field input[type=text]{width:min(320px,100%);min-height:50px;padding:6px 12px;border:1.5px solid #768c7e;border-radius:8px;background:#fff}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.thanks{text-align:center;padding:40px 10px}
+.thanks .big{font-size:3em;line-height:1}
+.err{color:var(--warn);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12C12 7.5 8.5 5 4 5c0 4.5 3.5 7 8 7z"/><path d="M12 14c0-4 3-6.5 8-6.5 0 4-3 6.5-8 6.5z"/></svg></span>
+      <span>社企創辦人訪談問卷<small>創業動機與價值觀研究</small></span>
+    </div>
+    <button id="sizeBtn" aria-pressed="false">放大文字</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">碩士論文研究｜誠摯邀請您參與</div>
+    <h1>從起心動念，<br>到每一次的取捨</h1>
+    <p>想聽聽您創辦社會企業的故事：一路上看重的價值、做過的抉擇，以及現在為什麼還在做。</p>
+    <div class="chips"><span>約 40–60 分鐘</span><span>可分次填寫，自動暫存</span><span>★ 為核心題</span></div>
+  </section>
+
+  <div class="toolbar">
+    <span class="status" id="status">填寫內容會自動暫存在這台裝置，關掉頁面後回來可以接著寫。</span>
+  </div>
+  <div class="track" aria-hidden="true"><span id="bar"></span></div>
+  <div class="grid">
+    <nav aria-label="問卷段落"><strong>問卷段落</strong><div id="steps" style="display:contents"></div></nav>
+    <section class="panel" id="panel" aria-live="polite"></section>
+  </div>
+</main>
+<footer class="wrap">本問卷僅供學術研究使用，所有回答將以代碼去識別化處理並保密。</footer>
+
+<script>
+/* ====== 收件網址：貼上 Google Apps Script 部署後的網址 ====== */
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzk-0smqtGVSMijmhnDs7ekWY9XsuwzLhphd-azTeYE5RjzBGSPoQfgz0ZMFNL6YMEC/exec';
+/* ============================================================ */
+const DATA = {"questions": [{"section_id": "INFO", "section_title": "訪談資訊", "question_id": "INFO-1", "order": 1, "question_text": "受訪者代碼", "question_type": "single_choice", "options": "A1|B1|C1|D1|E1|F1", "required": "Y", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "INFO", "section_title": "訪談資訊", "question_id": "INFO-2", "order": 2, "question_text": "背景類型", "question_type": "single_choice", "options": "A=NPO 轉型背景(分軌題 A)|B=商業創新/B 型企業背景(分軌題 B)", "required": "Y", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": "決定顯示分軌 A 或分軌 B 補充題"}, {"section_id": "INFO", "section_title": "訪談資訊", "question_id": "INFO-3", "order": 3, "question_text": "訪談日期", "question_type": "date", "options": null, "required": "Y", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "INFO", "section_title": "訪談資訊", "question_id": "INFO-4", "order": 4, "question_text": "訪談方式", "question_type": "single_choice", "options": "實體|線上", "required": "Y", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "INFO", "section_title": "訪談資訊", "question_id": "INFO-5", "order": 5, "question_text": "全程錄音(與錄影),已簽署知情同意書", "question_type": "checkbox", "options": "已確認", "required": "Y", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S0", "section_title": "開場", "question_id": "S0-1", "order": 1, "question_text": "請先簡單介紹您目前的組織,以及您在其中的角色。", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": "暖身題"}, {"section_id": "S1", "section_title": "主題一:創辦人背景與生命歷程", "question_id": "1-1", "order": 1, "question_text": "請談談成長過程中,對您影響比較深的人、事或環境。", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": "家裡對金錢、助人、工作的看法是什麼?", "hint": null, "interviewer_note": null}, {"section_id": "S1", "section_title": "主題一:創辦人背景與生命歷程", "question_id": "1-2", "order": 2, "question_text": "創業之前,您做過哪些工作?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S1", "section_title": "主題一:創辦人背景與生命歷程", "question_id": "1-3", "order": 3, "question_text": "在那段職涯或生活中,是否有某個時刻,讓您開始覺得「我想做不一樣的事」?", "question_type": "long_text", "options": null, "required": "Y", "core": "Y", "track": "ALL", "probes": "那是什麼情境?您當時在哪裡、看到或聽到什麼、心裡有什麼感覺? | 在那之前,您已經在想這件事了嗎?還是比較突然?", "hint": null, "interviewer_note": null}, {"section_id": "S1", "section_title": "主題一:創辦人背景與生命歷程", "question_id": "1-4", "order": 4, "question_text": "創業前,您是否有志工、社團、宗教或公益相關經驗?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S2", "section_title": "主題二:個人價值觀與社會問題認知", "question_id": "2-1", "order": 1, "question_text": "如果用幾個詞形容您最看重的價值,會是什麼?請舉一個生活或工作中,這個價值被考驗的真實例子。", "question_type": "long_text", "options": null, "required": "Y", "core": "Y", "track": "ALL", "probes": null, "hint": null, "interviewer_note": "請對方以具體例子說明,而不是抽象陳述。"}, {"section_id": "S2", "section_title": "主題二:個人價值觀與社會問題認知", "question_id": "2-2", "order": 2, "question_text": "這些價值是怎麼形成的?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S2", "section_title": "主題二:個人價值觀與社會問題認知", "question_id": "2-3", "order": 3, "question_text": "您當初怎麼發現並定義這個社會或環境問題?為什麼是這個議題,而不是其他?", "question_type": "long_text", "options": null, "required": "Y", "core": "Y", "track": "ALL", "probes": "您認為問題的成因是什麼? | 之前是誰在處理?為什麼處理得不夠好?", "hint": null, "interviewer_note": null}, {"section_id": "S2", "section_title": "主題二:個人價值觀與社會問題認知", "question_id": "2-4", "order": 4, "question_text": "您一開始就相信「商業可以解決這個問題」嗎?這個信念是怎麼來的?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S2", "section_title": "主題二:個人價值觀與社會問題認知", "question_id": "2-5", "order": 5, "question_text": "對您來說,什麼樣的狀態算是「成功」?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S3", "section_title": "主題三:創業起心動念與目標設定", "question_id": "3-1", "order": 1, "question_text": "請回到決定創業的那段時間。當時您考慮過哪些選項?最後為何選擇社會企業?", "question_type": "long_text", "options": null, "required": "Y", "core": "Y", "track": "ALL", "probes": null, "hint": "選項例如:繼續任職、成立 NPO、做一般商業、加入他人的組織。", "interviewer_note": null}, {"section_id": "S3", "section_title": "主題三:創業起心動念與目標設定", "question_id": "3-2", "order": 2, "question_text": "當時最吸引您的是什麼?最擔心的又是什麼?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S3", "section_title": "主題三:創業起心動念與目標設定", "question_id": "3-3", "order": 3, "question_text": "創業初期,您的組織目標與個人目標分別是什麼?", "question_type": "long_text", "options": null, "required": "Y", "core": "Y", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S3", "section_title": "主題三:創業起心動念與目標設定", "question_id": "3-4", "order": 4, "question_text": "比例分配題:如果把當時的動機分成「想實踐理想」、「想把事業做起來、有收入」、「想實現自己、證明自己」三塊,您會怎麼分配?為什麼?現在的比例又是如何?", "question_type": "allocation", "options": "想實踐理想|想把事業做起來、有收入|想實現自己、證明自己", "required": "Y", "core": "Y", "track": "ALL", "probes": null, "hint": null, "interviewer_note": "可用紙筆或畫面輔助;請受訪者說明比例改變的原因。 網頁:分別填寫「當時」與「現在」比例(合計 100%)"}, {"section_id": "S3", "section_title": "主題三:創業起心動念與目標設定", "question_id": "3-5", "order": 5, "question_text": "創業的原因中,有沒有一些比較「不那麼崇高」、但很真實的部分?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": "例如:想獨立、想離開原本的環境、想證明自己、對收入的期待。", "interviewer_note": null}, {"section_id": "S3", "section_title": "主題三:創業起心動念與目標設定", "question_id": "3-6", "order": 6, "question_text": "當時您覺得自己具備哪些能力與資源?還缺少什麼?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S4", "section_title": "主題四:價值衝突與動機調適歷程", "question_id": "4-1", "order": 1, "question_text": "請談一次您遇過最困難的「使命與生存」之間的抉擇。", "question_type": "long_text", "options": null, "required": "Y", "core": "Y", "track": "ALL", "probes": "當時有哪些選項?最後怎麼決定? | 決定之後,您的感受是什麼?", "hint": null, "interviewer_note": null}, {"section_id": "S4", "section_title": "主題四:價值衝突與動機調適歷程", "question_id": "4-2", "order": 2, "question_text": "有沒有哪個決定,是您事後覺得妥協了、甚至後悔的?相反地,有哪些是您無論如何都不會碰的底線?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S4", "section_title": "主題四:價值衝突與動機調適歷程", "question_id": "4-3", "order": 3, "question_text": "在定價、服務對象、盈餘分配或募資這幾件事上,您的價值觀如何影響決策?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S4", "section_title": "主題四:價值衝突與動機調適歷程", "question_id": "4-4", "order": 4, "question_text": "跟剛創業時相比,您現在「為什麼繼續做」有什麼不同?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S4", "section_title": "主題四:價值衝突與動機調適歷程", "question_id": "4-5", "order": 5, "question_text": "您對「自己能同時顧好獲利與使命」的信心,這些年有什麼起伏?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S4", "section_title": "主題四:價值衝突與動機調適歷程", "question_id": "4-6", "order": 6, "question_text": "想放棄的時候,是什麼撐住您?您如何照顧自己的身心狀態?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S5", "section_title": "主題五:利害關係人互動與主觀規範", "question_id": "5-1", "order": 1, "question_text": "創業決定公布時,家人的反應是什麼?後來有改變嗎?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S5", "section_title": "主題五:利害關係人互動與主觀規範", "question_id": "5-2", "order": 2, "question_text": "共同創辦人或核心夥伴與您的理念一致嗎?有沒有出現過分歧?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S5", "section_title": "主題五:利害關係人互動與主觀規範", "question_id": "5-3", "order": 3, "question_text": "投資人、贊助者、合作企業、政府或受益對象,對您有什麼期待或壓力?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S5", "section_title": "主題五:利害關係人互動與主觀規範", "question_id": "5-4", "order": 4, "question_text": "您是否曾被質疑「假公益、真賺錢」,或「不夠公益」?當時如何回應?", "question_type": "long_text", "options": null, "required": "Y", "core": "Y", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S5", "section_title": "主題五:利害關係人互動與主觀規範", "question_id": "5-5", "order": 5, "question_text": "有沒有一次是因為外界期待而改變了決定?或是不顧大家反對而堅持?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S6", "section_title": "主題六:未來願景與自我角色定位", "question_id": "6-1", "order": 1, "question_text": "未來 5 到 10 年,您希望組織長成什麼樣子?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S6", "section_title": "主題六:未來願景與自我角色定位", "question_id": "6-2", "order": 2, "question_text": "您現在如何定義自己在組織與社會創新生態系中的角色?創辦人需要退場或傳承嗎?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S6", "section_title": "主題六:未來願景與自我角色定位", "question_id": "6-3", "order": 3, "question_text": "如果回到創業前,您還會再選一次嗎?您會對當時的自己說什麼?", "question_type": "long_text", "options": null, "required": "Y", "core": "Y", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S6", "section_title": "主題六:未來願景與自我角色定位", "question_id": "6-4", "order": 4, "question_text": "給想投入社會企業的人,您最想提醒什麼?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "S6", "section_title": "主題六:未來願景與自我角色定位", "question_id": "6-5", "order": 5, "question_text": "結尾:有什麼是我沒問到、但您覺得很重要的事?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "ALL", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "TA", "section_title": "分軌 A:NPO 轉型背景", "question_id": "TA-1", "order": 1, "question_text": "從社工或倡議思維轉到市場思維,您最不習慣的是什麼?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "A", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "TA", "section_title": "分軌 A:NPO 轉型背景", "question_id": "TA-2", "order": 2, "question_text": "您第一次定價或向人收費時,心裡有什麼感受?是否有過內疚?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "A", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "TA", "section_title": "分軌 A:NPO 轉型背景", "question_id": "TA-3", "order": 3, "question_text": "原本的董事會、捐款人或母機構,如何看待商業化?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "A", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "TA", "section_title": "分軌 A:NPO 轉型背景", "question_id": "TA-4", "order": 4, "question_text": "商業經營能力是如何補足的?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "A", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "TB", "section_title": "分軌 B:商業創新/B 型企業背景", "question_id": "TB-1", "order": 1, "question_text": "為什麼不乾脆成立一般公司?社會企業的身份帶給您什麼,又限制了什麼?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "B", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "TB", "section_title": "分軌 B:商業創新/B 型企業背景", "question_id": "TB-2", "order": 2, "question_text": "面對利潤誘惑或投資人的成長壓力,您如何避免使命漂移?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "B", "probes": null, "hint": null, "interviewer_note": null}, {"section_id": "TB", "section_title": "分軌 B:商業創新/B 型企業背景", "question_id": "TB-3", "order": 3, "question_text": "與傳統 NPO 或公益界互動時,您感受到什麼落差嗎?", "question_type": "long_text", "options": null, "required": "N", "core": "N", "track": "B", "probes": null, "hint": null, "interviewer_note": null}], "sections": [{"section_id": "INFO", "order": 1, "section_title": "訪談資訊", "est_minutes": null, "track": "ALL", "theory_mapping": null, "table3_3_theory": null, "description": "預計時間 60 至 90 分鐘"}, {"section_id": "S0", "order": 2, "section_title": "開場", "est_minutes": 5, "track": "ALL", "theory_mapping": null, "table3_3_theory": null, "description": "說明研究目的、保密與去識別化處理、可隨時暫停或拒答,並確認錄音同意。"}, {"section_id": "S1", "order": 3, "section_title": "主題一:創辦人背景與生命歷程", "est_minutes": 10, "track": "ALL", "theory_mapping": "前置生命歷程與成長經驗", "table3_3_theory": "個人成長脈絡與職涯轉折(Context)", "description": null}, {"section_id": "S2", "order": 4, "section_title": "主題二:個人價值觀與社會問題認知", "est_minutes": 12, "track": "ALL", "theory_mapping": "TPB 行為態度;研究目的一(價值觀內涵與結構)", "table3_3_theory": "TPB:行為態度/利他信念(Attitude);研究目的一", "description": null}, {"section_id": "S3", "order": 5, "section_title": "主題三:創業起心動念與目標設定", "est_minutes": 12, "track": "ALL", "theory_mapping": "關鍵觸發事件、混合動機(理想實踐/經營獲利/自我實現)、創業前知覺行為控制", "table3_3_theory": "TPB:創業意圖與價值主張(Intention);混合動機", "description": null}, {"section_id": "S4", "order": 6, "section_title": "主題四:價值衝突與動機調適歷程", "est_minutes": 15, "track": "ALL", "theory_mapping": "TPB 知覺行為控制;雙重底線張力;研究目的三(營運決策)", "table3_3_theory": "TPB:知覺行為控制與雙重底線(Control);研究目的三", "description": null}, {"section_id": "S5", "order": 7, "section_title": "主題五:利害關係人互動與主觀規範", "est_minutes": 10, "track": "ALL", "theory_mapping": "TPB 主觀規範", "table3_3_theory": "TPB:主觀規範與社會期望(Norms)", "description": null}, {"section_id": "S6", "order": 8, "section_title": "主題六:未來願景與自我角色定位", "est_minutes": 8, "track": "ALL", "theory_mapping": "動態調適、永續願景與身份認同", "table3_3_theory": "永續影響力與自我身份認知(Identity)", "description": null}, {"section_id": "TA", "order": 9, "section_title": "分軌 A:NPO 轉型背景", "est_minutes": null, "track": "A", "theory_mapping": null, "table3_3_theory": null, "description": "依個案背景擇一加問"}, {"section_id": "TB", "order": 10, "section_title": "分軌 B:商業創新/B 型企業背景", "est_minutes": null, "track": "B", "theory_mapping": null, "table3_3_theory": null, "description": "依個案背景擇一加問"}]};
+const KEY='sefi-selffill-draft';
+let ans={}, step=0, submitted=false;
+try{ans=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+
+const SKIP=['INFO-1','INFO-3','INFO-4','INFO-5'];
+const secs=DATA.sections.slice().sort((a,b)=>a.order-b.order).filter(s=>s.section_id!=='INFO');
+const qBySec=id=>DATA.questions.filter(q=>q.section_id===id&&!SKIP.includes(q.question_id)).sort((a,b)=>a.order-b.order);
+const INFO2=DATA.questions.find(q=>q.question_id==='INFO-2');
+const INTRO={section_id:'INTRO'};
+function steps(){
+  const t=ans['INFO-2'];
+  const l=[{sec:INTRO}];
+  secs.filter(s=>s.track==='ALL').forEach(s=>l.push({sec:s}));
+  l.push({track:true,sec:t?secs.find(s=>s.track===t):null});
+  l.push({overview:true});
+  return l;
+}
+function opts(q){return (q.options||'').split('|').map(o=>{const i=o.indexOf('=');return i>0?{v:o.slice(0,i),t:o.slice(i+1)}:{v:o,t:o}})}
+const cleanOpt=t=>t.replace(/\s*\(分軌題 [AB]\)/,'');
+const probes=q=>q.probes?q.probes.split(/\s*\|\s*/).filter(Boolean):[];
+const ALLOC_ROWS=[['then','當時'],['now','現在']];
+function sumOf(q,r){let s=0,any=false;opts(q).forEach((o,i)=>{const x=ans[q.question_id+'.'+r+i];if(x!==''&&x!=null){any=true;s+=Number(x)||0}});return any?s:null}
+function filled(q){const v=ans[q.question_id];if(q.question_type==='allocation')return ALLOC_ROWS.every(([r])=>sumOf(q,r)===100);return v!=null&&String(v).trim()!==''}
+function activeQuestions(){const t=ans['INFO-2'];return DATA.questions.filter(q=>!SKIP.includes(q.question_id)&&(q.track==='ALL'||q.track===t))}
+function introOk(){return !!ans['INFO-2']&&ans.consent===true}
+function secOk(sec){
+  if(!sec)return false;
+  if(sec===INTRO)return introOk();
+  const qs=qBySec(sec.section_id),req=qs.filter(q=>q.required==='Y'&&q.question_id!=='INFO-2');
+  return req.length?req.every(filled):qs.some(q=>filled(q)||(ans[q.question_id+'.why']||'').trim());
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(ans));renderStatus();renderSteps()}
+
+const sizeBtn=document.getElementById('sizeBtn');
+sizeBtn.onclick=()=>{const on=document.body.classList.toggle('large');sizeBtn.setAttribute('aria-pressed',on);sizeBtn.textContent=on?'標準文字':'放大文字';localStorage.setItem('sefi-large',on?'1':'')};
+if(localStorage.getItem('sefi-large')){document.body.classList.add('large');sizeBtn.setAttribute('aria-pressed','true');sizeBtn.textContent='標準文字'}
+
+function renderStatus(){
+  const req=activeQuestions().filter(q=>q.required==='Y');const done=req.filter(filled).length+(ans.consent?1:0);
+  document.getElementById('bar').style.width=(done/(req.length+1)*100)+'%';
+}
+function renderSteps(){
+  const el=document.getElementById('steps');el.innerHTML='';
+  steps().forEach((s,i)=>{
+    const b=document.createElement('button');let num,label,ok=false;
+    if(s.overview){num='✉';label='確認與送出'}
+    else if(s.sec===INTRO){num='ⓘ';label='研究說明與同意';ok=introOk()}
+    else if(s.track){num='＋';label=s.sec?'背景補充題':'背景補充題';ok=secOk(s.sec)}
+    else{const id=s.sec.section_id;num=id==='S0'?'0':id.slice(1);label=s.sec.section_title.replace(/^主題.:/,'');ok=secOk(s.sec)}
+    b.innerHTML=`<span class="num">${num}</span><span>${label}</span>${ok?'<span class="done" aria-label="已完成">✓</span>':''}`;
+    if(i===step)b.setAttribute('aria-current','step');
+    b.disabled=submitted;
+    b.onclick=()=>{if(i>0&&!introOk()){go(0);showIntroErr();return}go(i)};el.appendChild(b);
+  });
+}
+function go(i){step=i;renderAll();document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'start'})}
+function renderAll(){renderStatus();renderSteps();renderPanel()}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function qCard(q){
+  const id=q.question_id,w=document.createElement('div');w.className='question';w.dataset.q=id;
+  const num=id==='INFO-2'?'':`<span class="qid">${esc(id)}</span>`;
+  w.innerHTML=`<div class="qhead">${num}${q.core==='Y'?'<span class="star">★ 核心題</span>':''}${q.required==='Y'?'<span class="req">必填</span>':'<span class="req" style="color:var(--muted)">選填</span>'}</div><div class="prompt" id="p-${id}">${esc(q.question_text.replace(/^比例分配題:/,''))}</div>${q.hint?`<div class="hint">${esc(q.hint)}</div>`:''}`;
+  const t=q.question_type;
+  if(t==='long_text'){
+    const ta=document.createElement('textarea');ta.setAttribute('aria-labelledby','p-'+id);ta.placeholder='請自由書寫，舉具體的例子會很有幫助…';ta.value=ans[id]||'';ta.oninput=()=>{ans[id]=ta.value;save()};w.appendChild(ta);
+  }else if(t==='single_choice'){
+    const box=document.createElement('div');box.className='choices';box.setAttribute('role','radiogroup');box.setAttribute('aria-labelledby','p-'+id);
+    opts(q).forEach(o=>{const l=document.createElement('label');l.className='choice';l.innerHTML=`<input type="radio" name="${id}" value="${esc(o.v)}" ${ans[id]===o.v?'checked':''}><span>${esc(cleanOpt(o.t))}</span>`;
+      l.querySelector('input').onchange=e=>{ans[id]=e.target.value;save()};box.appendChild(l)});
+    w.appendChild(box);
+  }else if(t==='allocation'){
+    const o=opts(q);
+    w.insertAdjacentHTML('beforeend',`<div class="hint">請分別填寫「當時」與「現在」的比例，每一列合計 100%。</div>`);
+    let h=`<table class="alloc"><thead><tr><th></th>${o.map(x=>`<th>${esc(x.t)}</th>`).join('')}<th>合計</th></tr></thead><tbody>`;
+    ALLOC_ROWS.forEach(([r,lab])=>{h+=`<tr><td>${lab}</td>${o.map((x,i)=>`<td data-label="${esc(x.t)}"><div class="pct"><input type="number" inputmode="numeric" min="0" max="100" step="5" data-k="${id}.${r}${i}" aria-label="${lab}：${esc(x.t)}" value="${esc(ans[id+'.'+r+i]??'')}"></div></td>`).join('')}<td class="sumcell"><span class="sum" data-sum="${r}"></span><div class="bar" data-bar="${r}">${o.map(()=>'<i></i>').join('')}</div></td></tr>`});
+    h+=`</tbody></table><div class="legend">${o.map((x,i)=>`<span><b style="background:${['#2f5740','#c59a2e','#7d9a86'][i]}"></b>${esc(x.t)}</span>`).join('')}</div>`;
+    w.insertAdjacentHTML('beforeend',h);
+    const why=document.createElement('textarea');why.placeholder='為什麼這樣分配？從當時到現在，比例為什麼改變？';why.value=ans[id+'.why']||'';why.setAttribute('aria-label','比例分配的原因與變化');why.oninput=()=>{ans[id+'.why']=why.value;save()};w.appendChild(why);
+    const upd=()=>ALLOC_ROWS.forEach(([r])=>{const s=sumOf(q,r);const el=w.querySelector(`[data-sum="${r}"]`);el.textContent=s==null?'合計 —':`合計 ${s}%`;el.className='sum '+(s===100?'ok':s==null?'':'bad');w.querySelectorAll(`[data-bar="${r}"] i`).forEach((b,i)=>{b.style.width=(Number(ans[id+'.'+r+i])||0)+'%'})});
+    w.querySelectorAll('input[data-k]').forEach(inp=>inp.oninput=()=>{ans[inp.dataset.k]=inp.value;upd();save()});upd();
+  }
+  const frag=document.createDocumentFragment();frag.appendChild(w);
+  probes(q).forEach((p,i)=>{
+    const f=document.createElement('div');f.className='question follow';
+    f.innerHTML=`<div class="qhead"><span class="qid">可以再多說一點</span><span class="req" style="color:var(--muted)">選填</span></div><div class="prompt" id="p-${id}-p${i}">${esc(p)}</div>`;
+    const ta=document.createElement('textarea');ta.setAttribute('aria-labelledby',`p-${id}-p${i}`);ta.style.minHeight='90px';ta.value=ans[id+'.p'+i]||'';ta.oninput=()=>{ans[id+'.p'+i]=ta.value;save()};f.appendChild(ta);frag.appendChild(f);
+  });
+  return frag;
+}
+
+function renderIntro(P){
+  P.innerHTML=`<div class="intro"><div class="meta">開始之前</div><h2>研究說明</h2>
+  <p>您好，我是輔仁大學的碩士研究生，正在進行「社會企業創辦人之創業動機與價值觀」研究，想了解創辦人如何走上社會企業這條路，以及在使命與經營之間如何取捨。</p>
+  <ul><li>問卷共六大主題，多數是開放式問題，請依您的真實經驗作答，沒有標準答案。</li>
+  <li>標示「必填」的是核心題，其餘可依意願回答；任何問題都可以略過不答，也可隨時停止。</li>
+  <li>所有回答僅供學術研究使用，分析時以代碼去識別化，不會公開您的姓名、組織或可辨識的細節。</li>
+  <li>填寫內容會暫存在您目前使用的裝置，按下最後的「送出」後才會傳給研究者。</li></ul></div>`;
+  P.appendChild(qCard(INFO2));
+  const f=document.createElement('div');f.className='question';f.dataset.q='consent';
+  f.innerHTML=`<div class="qhead"><span class="req">必填</span></div><div class="prompt">參與同意</div><label class="choice"><input type="checkbox" ${ans.consent?'checked':''}><span>我已閱讀以上說明，同意參與本研究，並同意回答內容用於學術研究。</span></label>`;
+  f.querySelector('input').onchange=e=>{ans.consent=e.target.checked;save()};P.appendChild(f);
+  const c=document.createElement('div');c.className='question';
+  c.innerHTML=`<div class="qhead"><span class="req" style="color:var(--muted)">選填</span></div><div class="prompt" id="p-code">稱呼或受訪代碼</div><div class="hint">若研究者有提供代碼請填代碼；也可以留一個方便後續聯繫的稱呼。</div><div class="field" style="margin-top:0"><input type="text" aria-labelledby="p-code" maxlength="40" value="${esc(ans.code||'')}"></div>`;
+  c.querySelector('input').oninput=e=>{ans.code=e.target.value;save()};P.appendChild(c);
+  P.appendChild(actions(steps()));
+}
+function showIntroErr(){const n=document.querySelector('.notice');if(n)n.textContent='請先選擇背景類型並勾選同意，才能開始填寫。';
+  if(!ans['INFO-2'])document.querySelector('[data-q="INFO-2"]')?.classList.add('missing');if(!ans.consent)document.querySelector('[data-q="consent"]')?.classList.add('missing')}
+
+function renderPanel(){
+  const P=document.getElementById('panel');P.innerHTML='';
+  if(submitted){renderThanks(P);return}
+  const list=steps(),s=list[step];
+  if(s.sec===INTRO){renderIntro(P);return}
+  if(s.overview){renderOverview(P);return}
+  if(s.track&&!s.sec){P.innerHTML=`<h2>背景補充題</h2><p class="desc">請先在「研究說明與同意」選擇背景類型。</p>`;P.appendChild(actions(list));return}
+  const sec=s.sec,id=sec.section_id;
+  const themeN=/^S[1-6]$/.test(id)?`主題 ${id.slice(1)} / 6`:id==='S0'?'暖身':'依您的背景加問';
+  P.innerHTML=`<div class="meta">${themeN}</div><h2>${esc(s.track?'背景補充題':sec.section_title.replace(/^主題.:/,''))}</h2>${id==='S0'?'<p class="desc">先從簡單的開始。</p>':''}`;
+  qBySec(id).forEach(q=>P.appendChild(qCard(q)));
+  P.appendChild(actions(list));
+}
+function actions(list){
+  const a=document.createElement('div');a.className='actions';
+  const prev=document.createElement('button');prev.textContent='← 上一段';prev.style.visibility=step===0?'hidden':'';prev.onclick=()=>go(step-1);
+  const n=document.createElement('div');n.className='notice';n.setAttribute('role','status');
+  const next=document.createElement('button');next.className='primary';next.textContent=step===0?'開始填寫 →':step===list.length-2?'確認並送出 →':'下一段 →';
+  next.onclick=()=>{
+    document.querySelectorAll('.question.missing').forEach(e=>e.classList.remove('missing'));
+    if(step===0){if(!introOk()){showIntroErr();return}go(1);return}
+    const sec=list[step].sec;const miss=sec?qBySec(sec.section_id).filter(q=>q.required==='Y'&&!filled(q)):[];
+    if(miss.length&&!next.dataset.warned){miss.forEach(q=>document.querySelector(`[data-q="${q.question_id}"]`)?.classList.add('missing'));
+      n.textContent=`還有 ${miss.length} 題必填尚未完成。也可以再按一次，先往下填，最後再回來補。`;next.dataset.warned='1';return}
+    go(step+1);
+  };
+  a.append(prev,n,next);return a;
+}
+
+function fields(){
+  const out=[['受訪代碼/稱呼','受訪代碼/稱呼',ans.code||''],['INFO-2','背景類型',(()=>{const o=opts(INFO2).find(x=>x.v===ans['INFO-2']);return o?cleanOpt(o.t):''})()],['同意','同意參與',ans.consent?'已同意':'']];
+  DATA.questions.filter(q=>q.section_id!=='INFO').forEach(q=>{
+    const id=q.question_id,on=q.track==='ALL'||q.track===ans['INFO-2'];
+    if(q.question_type==='allocation'){
+      opts(q).forEach((o,i)=>ALLOC_ROWS.forEach(([r,lab])=>out.push([`${id} ${lab}-${o.t}`,`${id} ${lab}：${o.t}(%)`,on?(ans[id+'.'+r+i]??''):''])));
+      out.push([id+' 原因',`${id} 比例原因與變化`,on?(ans[id+'.why']||''):'']);
+    }else out.push([id,`${id} ${q.question_text}`,on?(ans[id]||''):'']);
+    probes(q).forEach((p,i)=>out.push([`${id} 追問${i+1}`,`${id} 追問${i+1}：${p}`,on?(ans[id+'.p'+i]||''):'']));
+  });
+  return out;
+}
+function renderOverview(P){
+  const req=activeQuestions().filter(q=>q.required==='Y'),miss=req.filter(q=>!filled(q));
+  P.innerHTML=`<div class="meta">最後一步</div><h2>確認您的回答</h2><p class="desc">${miss.length?`<span class="lack">還有 ${miss.length} 題必填尚未完成：${miss.map(q=>q.question_id).join('、')}。請點左側段落回去補上。</span>`:'必填題都完成了，確認內容後就可以送出。'}</p>`;
+  let cur='';const box=document.createElement('div');
+  activeQuestions().forEach(q=>{
+    if(q.section_id==='INFO')return;
+    const t=q.track==='ALL'?q.section_title.replace(/^主題.:/,''):'背景補充題';
+    if(t!==cur){cur=t;box.insertAdjacentHTML('beforeend',`<h3>${esc(cur)}</h3>`)}
+    const id=q.question_id;let v;
+    if(q.question_type==='allocation'){const o=opts(q);v=ALLOC_ROWS.map(([r,lab])=>`${lab}：`+o.map((x,i)=>`${x.t} ${ans[id+'.'+r+i]??'—'}%`).join('／')).join('\n')+(ans[id+'.why']?'\n'+ans[id+'.why']:'');if(!Object.keys(ans).some(k=>k.startsWith(id+'.')))v=''}
+    else v=ans[id]||'';
+    const pr=probes(q).map((p,i)=>ans[id+'.p'+i]?`\n〔補充〕${ans[id+'.p'+i]}`:'').join('');
+    const empty=!String(v).trim()&&!pr;
+    box.insertAdjacentHTML('beforeend',`<div class="summary"><strong>${esc(id)}　${esc(q.question_text.replace(/^比例分配題:/,''))}${q.required==='Y'&&!filled(q)?' <span class="lack">（必填未完成）</span>':''}</strong><p class="a ${empty?'empty':''}">${empty?'（未填寫）':esc(v+pr)}</p></div>`);
+  });
+  P.appendChild(box);
+  P.insertAdjacentHTML('beforeend',`<div class="hp" aria-hidden="true"><label>網站<input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>`);
+  const a=document.createElement('div');a.className='actions';
+  const prev=document.createElement('button');prev.textContent='← 上一段';prev.onclick=()=>go(step-1);
+  const n=document.createElement('div');n.className='notice';n.setAttribute('role','status');
+  const sub=document.createElement('button');sub.className='primary';sub.textContent='送出問卷';sub.disabled=miss.length>0;if(miss.length)sub.style.opacity=.5;
+  sub.onclick=async()=>{
+    if(document.getElementById('hp').value)return;
+    if(!ENDPOINT||ENDPOINT.startsWith('__')){n.innerHTML='<span class="err">收件設定尚未完成，暫時無法送出；您的回答已暫存在這台裝置。</span>';return}
+    sub.disabled=true;sub.textContent='送出中…';n.textContent='';
+    const payload={submittedAt:new Date().toISOString(),responseId:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),fields:fields().map(([k,l,v])=>({key:k,label:l,value:String(v)}))};
+    try{
+      await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+      submitted=true;localStorage.removeItem(KEY);ans={};renderAll();window.scrollTo({top:0,behavior:'smooth'});
+    }catch(e){sub.disabled=false;sub.textContent='再試一次';n.innerHTML='<span class="err">送出失敗，請確認網路後再試一次；您的回答仍保留在這台裝置。</span>'}
+  };
+  a.append(prev,n,sub);P.appendChild(a);
+}
+function renderThanks(P){document.querySelector('nav').hidden=true;document.querySelector('.grid').style.gridTemplateColumns='1fr';document.getElementById('status').textContent='已送出，暫存資料已從這台裝置清除。';P.innerHTML=`<div class="thanks"><div class="big">🌱</div><h2>謝謝您，問卷已送出</h2><p class="desc">非常感謝您願意分享創業路上的經驗。如有需要，研究者可能會再與您聯繫，進一步請教。</p></div>`}
+renderAll();
+</script>
+</body>
+</html>
